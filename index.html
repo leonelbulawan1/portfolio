@@ -223,33 +223,9 @@ footer{margin-top:150px;background:var(--card);padding:40px 80px 24px;display:fl
 .contact-line img{width:24px;height:24px}
 .contact-line:hover{color:var(--w-hover)}
 .copyright{border-top:1px solid var(--w-dark-active);padding:16px 120px 0;font-weight:700;font-size:16px;color:var(--w-dark-active);text-align:center}
-.reveal{opacity:0;transform:translateY(20px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--rd,0s)}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
 .reveal.in{opacity:1;transform:none}
-#bgfx{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
-.cursor-glow{position:fixed;left:0;top:0;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;pointer-events:none;z-index:0;background:radial-gradient(circle,rgba(255,199,0,.05),rgba(255,199,0,0) 65%);opacity:0;transition:opacity .4s;will-change:transform}
-.cursor-glow.on{opacity:1}
-main,footer{position:relative;z-index:1}
-.ha{opacity:0;animation:haIn .8s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:var(--d,0s)}
-@keyframes haIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
-.ha-photo{opacity:0;animation:photoIn 1.1s cubic-bezier(.2,.7,.2,1) .2s forwards}
-@keyframes photoIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
-.hero-photo .man{animation:floaty 8s ease-in-out 1.4s infinite}
-@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
-.skills .skill .ring{transform:translateY(14px);opacity:0;transition:transform 1s cubic-bezier(.2,.7,.2,1),opacity .8s;transition-delay:calc(var(--i,0) * .12s + .1s)}
-.skills.in .skill .ring{transform:none;opacity:1}
-.skills.in .skill:hover .ring{transform:translateY(-3px)}
-.sec-head h2{position:relative;display:inline-block}
-.sec-head h2::after{content:"";position:absolute;left:50%;bottom:-10px;height:3px;width:56px;margin-left:-28px;border-radius:3px;background:var(--btn-grad);transform:scaleX(0);transition:transform .7s cubic-bezier(.2,.7,.2,1) .3s}
-.sec-head.in h2::after{transform:scaleX(1)}
-@media (prefers-reduced-motion:reduce){
-.reveal,.ha,.ha-photo{opacity:1!important;transform:none!important;filter:none!important;transition:none!important;animation:none!important}
-.hero-photo .man{animation:none!important}
-.role{opacity:1}
-.skills .skill .ring{transform:none;opacity:1;transition:none}
-.sec-head h2::after{transform:scaleX(1);transition:none}
-#bgfx,.cursor-glow{display:none}
-html{scroll-behavior:auto}
-}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
 @media (max-width:1360px){
 .about-text{width:auto;flex:1}
 .about-row{gap:60px}
@@ -361,8 +337,6 @@ footer{padding:40px 24px 24px}
 </nav>
 <div class="nav-scrim" id="navScrim"></div>
 </header>
-<canvas id="bgfx" aria-hidden="true"></canvas>
-<div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
 <main>
 <!-- HERO -->
 <section id="home" class="hero container" style="margin-top:22px">
@@ -371,30 +345,30 @@ footer{padding:40px 24px 24px}
 <div class="hero-text">
 <div class="hero-intro">
 <div>
-<div class="greet ha" style="--d:.1s">
+<div class="greet">
 <span class="hi">Hi, I'm</span>
 <span class="name">Kervie Haja</span>
 </div>
-<h1 class="role ha" style="--d:.25s">Aspiring UI/UX Designer</h1>
-<div class="socials ha" style="--d:.4s">
+<h1 class="role">Aspiring UI/UX Designer</h1>
+<div class="socials">
 <a class="social" href="https://www.instagram.com/kerviehaja" target="_blank" rel="noopener" aria-label="Instagram"><img src="assets/cf6bf0b648023fe8.svg" alt=""></a>
 <a class="social" href="https://github.com/hubillakim" target="_blank" rel="noopener" aria-label="GitHub"><img src="assets/0d9a717e497fcd55.svg" alt=""><span class="ico"><img src="assets/icon-github.svg" alt=""></span></a>
 <a class="social" href="https://www.facebook.com/kervie.haja" target="_blank" rel="noopener" aria-label="Facebook"><img src="assets/0d9a717e497fcd55.svg" alt=""><span class="ico"><img src="assets/icon-facebook.svg" alt=""></span></a>
 <a class="social" href="https://www.tiktok.com/@kerviehaja24" target="_blank" rel="noopener" aria-label="TikTok"><img src="assets/0d9a717e497fcd55.svg" alt=""><span class="ico"><img src="assets/icon-tiktok.svg" alt=""></span></a>
 </div>
 </div>
-<div class="hero-ctas ha" style="--d:.55s">
+<div class="hero-ctas">
 <a href="#contact" class="btn btn-primary">Hire Me</a>
 <a href="cv.html" class="btn btn-outline">View CV</a>
 </div>
 </div>
-<div class="stats ha" style="--d:.7s">
-<div class="stat"><b data-count="186">186</b><span>OJT Hours</span></div>
-<div class="stat"><b data-count="97" data-suffix="/100">97/100</b><span>OJT Rating</span></div>
+<div class="stats">
+<div class="stat"><b>186</b><span>OJT Hours</span></div>
+<div class="stat"><b>97/100</b><span>OJT Rating</span></div>
 <div class="stat"><b>BSCS</b><span>SorSU Student</span></div>
 </div>
 </div>
-<div class="hero-photo ha-photo">
+<div class="hero-photo">
 <img class="circle" src="assets/f3f92df50fd1e084.svg" alt="">
 <div class="man"><img src="assets/portrait-kervie.webp" alt="Kervie Haja in a black suit"></div>
 </div>
@@ -570,71 +544,6 @@ View CV
 <button class="to-top" id="toTop" type="button" aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="m11 6.757l-3.95 3.95c-.481.423-1.233.381-1.573-.207c-.235-.407-.139-.867.159-1.207l5.657-5.657c.149-.131.254-.207.448-.259c.36-.096.695.021.966.259l5.657 5.657c.298.34.394.8.159 1.207c-.34.588-1.092.63-1.573.207L13 6.757V20c-.036.543-.428 1-1 1s-.964-.457-1-1Z"/></svg></button>
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Document viewer"><button class="close" type="button" aria-label="Close">×</button><button class="lb-nav prev" type="button" aria-label="Previous">‹</button><figure><img alt=""><figcaption></figcaption></figure><button class="lb-nav next" type="button" aria-label="Next">›</button></div>
 <script>
-// ---------- Interactive dot-grid background ----------
-(() => {
-const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const cv = document.getElementById('bgfx'), glow = document.getElementById('cursorGlow');
-if (reduce || !cv || !cv.getContext) return;
-const ctx = cv.getContext('2d');
-let W = 0, H = 0, dpr = 1, dots = [], gap = 34, mx = -9999, my = -9999, tx = -9999, ty = -9999, active = false, t = 0, raf = 0, lastMove = 0;
-const build = () => {
-dpr = Math.min(devicePixelRatio || 1, 2);
-W = innerWidth; H = innerHeight;
-cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-gap = W < 640 ? 30 : 34;
-dots = [];
-for (let y = gap / 2; y < H + gap; y += gap) for (let x = gap / 2; x < W + gap; x += gap) dots.push({ x, y, ox: 0, oy: 0 });
-};
-const R = 170;
-const frame = () => {
-t += 0.006;
-mx += (tx - mx) * 0.18; my += (ty - my) * 0.18;
-ctx.clearRect(0, 0, W, H);
-for (const d of dots) {
-const wave = Math.sin((d.x + d.y) * 0.012 - t * 2) * 0.5 + 0.5;
-let dx = d.x - mx, dy = d.y - my, dist = Math.hypot(dx, dy), k = 0;
-if (active && dist < R) k = 1 - dist / R;
-const push = k * k * 6;
-const tx2 = dist ? dx / dist * push : 0, ty2 = dist ? dy / dist * push : 0;
-d.ox += (tx2 - d.ox) * 0.2; d.oy += (ty2 - d.oy) * 0.2;
-const r = 1 + k * 0.8;
-const a = 0.05 + wave * 0.035 + k * 0.45;
-ctx.fillStyle = k > 0.02 ? `rgba(255,${199 - Math.round(k * 30)},0,${a})` : `rgba(255,255,255,${a})`;
-ctx.beginPath(); ctx.arc(d.x + d.ox, d.y + d.oy, r, 0, 6.2832); ctx.fill();
-}
-if (active && performance.now() - lastMove > 2500) { active = false; glow.classList.remove('on'); }
-raf = requestAnimationFrame(frame);
-};
-const move = (x, y) => {
-tx = x; ty = y; lastMove = performance.now();
-if (!active) { active = true; mx = x; my = y; glow.classList.add('on'); }
-glow.style.transform = `translate(${x}px,${y}px)`;
-};
-addEventListener('pointermove', e => move(e.clientX, e.clientY), { passive: true });
-addEventListener('touchmove', e => { const p = e.touches[0]; if (p) move(p.clientX, p.clientY); }, { passive: true });
-addEventListener('pointerleave', () => { active = false; glow.classList.remove('on'); });
-let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(build, 150); });
-document.addEventListener('visibilitychange', () => { if (document.hidden) cancelAnimationFrame(raf); else raf = requestAnimationFrame(frame); });
-build(); raf = requestAnimationFrame(frame);
-})();
-// ---------- Count-up stats ----------
-(() => {
-const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-document.querySelectorAll('[data-count]').forEach(el => {
-const end = +el.dataset.count, suf = el.dataset.suffix || '';
-if (reduce) return;
-const start = performance.now() + 900, dur = 1400;
-el.textContent = '0' + suf;
-const step = now => {
-const p = Math.min(Math.max((now - start) / dur, 0), 1), e = 1 - Math.pow(1 - p, 3);
-el.textContent = Math.round(end * e) + suf;
-if (p < 1) requestAnimationFrame(step);
-};
-requestAnimationFrame(step);
-});
-document.querySelectorAll('.skills .skill').forEach((s, i) => s.style.setProperty('--i', i));
-document.querySelectorAll('.timeline .exp, .contact-cards .ccard').forEach((c, i) => c.style.setProperty('--rd', (i % 3) * 0.12 + 's'));
-})();
 // Mobile menu
 const toggle = document.getElementById('menuToggle'), links = document.getElementById('navLinks');
 const scrim = document.getElementById('navScrim');
