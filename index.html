@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kervie Haja — Aspiring UI/UX Designer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+<meta property="og:image" content="https://kerviehaja.vercel.app/thumb.jpg"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Portfolio of Kervie Haja, a BS Computer Science student at Sorsogon State University and aspiring UI/UX designer. Experience, skills, CV and contact details.">
+<meta property="og:title" content="Kervie Haja — Aspiring UI/UX Designer">
+<meta property="og:description" content="BS Computer Science student at Sorsogon State University and aspiring UI/UX designer.">
+<meta name="theme-color" content="#121212">
+<style>
+:root{
+--bg:#121212;
+--orange:#ffc700;
+--w-light:#fefefe;
+--w-hover:#dfdfdf;
+--w-active:#c6c6c6;
+--w-dark:#a3a3a3;
+--w-dark-active:#707070;
+--w-darker:#575757;
+--card:#ffffff0a;
+--card-2:#ffffff14;
+--line:#ffffff12;
+--card-hover:#ffffff12;
+--hdr:18,18,18;
+--drawer:#151515;
+--btn-grad:linear-gradient(104deg,#ffd200 3.1%,#f2a900 94.54%);
+--container:1280px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--w-dark);font-family:'Lato',system-ui,sans-serif;font-weight:500;letter-spacing:.03em;overflow-x:hidden}
+img{display:block;max-width:none}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;letter-spacing:inherit;color:inherit}
+.container{width:min(var(--container),100% - 48px);margin-inline:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:12px 40px;border-radius:8px;font-weight:700;font-size:20px;cursor:pointer;border:0;white-space:nowrap;transition:transform .15s,filter .15s,background .15s,color .15s,border-color .15s}
+.btn-primary{background:var(--btn-grad);color:#121212}
+.btn-primary:hover{filter:brightness(1.1);transform:translateY(-1px)}
+.btn-outline{background:transparent;border:2px solid var(--w-dark);color:var(--w-dark)}
+.btn-outline:hover{border-color:var(--orange);color:var(--orange)}
+.btn-outline.yellow{border-color:var(--orange);color:var(--orange)}
+.btn-outline.yellow:hover{background:var(--orange);color:#121212}
+.btn-sm{font-size:16px}
+.brand{display:inline-flex;align-items:center}
+.brand img{height:40px;width:auto;display:block}
+footer .brand img{height:52px}
+.nav-actions{display:flex;align-items:center;gap:14px}
+header{position:sticky;top:0;z-index:20;background:rgba(var(--hdr),.85);backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .25s,box-shadow .25s,background .25s}
+header.scrolled{border-bottom-color:var(--line);box-shadow:0 10px 30px rgba(0,0,0,.35);background:rgba(var(--hdr),.94)}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:22px 80px;max-width:1440px;margin-inline:auto}
+.nav-links{display:flex;align-items:center;gap:44px;font-size:17px;font-weight:700}
+.nav-links a{color:var(--w-dark);transition:color .15s}
+.nav-links a.nl{position:relative;padding:6px 0}
+.nav-links a.nl::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:2px;border-radius:2px;background:var(--orange);transform:scaleX(0);transition:transform .25s}
+.nav-links a.nl.active::after,.nav-links a.nl:hover::after{transform:scaleX(1)}
+.ni,.drawer-head,.drawer-foot{display:none}
+.to-top{position:fixed;right:24px;bottom:24px;z-index:15;width:48px;height:48px;border-radius:50%;border:0;cursor:pointer;background:var(--btn-grad);box-shadow:0 10px 24px rgba(0,0,0,.45);opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .25s,transform .25s;display:grid;place-items:center}
+.to-top.show{opacity:1;transform:none;pointer-events:auto}
+.to-top svg{width:24px;height:24px;color:#121212}
+.nav-links a:hover{color:var(--orange)}
+.nav-links a.active{color:var(--orange)}
+.menu-toggle{display:none;background:none;border:0;cursor:pointer;padding:6px}
+.menu-toggle span{display:block;width:26px;height:2px;background:var(--w-dark);margin:6px 0;border-radius:2px}
+.hero{position:relative;padding-top:8px}
+.hero-glow{position:absolute;left:67px;top:156px;width:600.646px;height:516.742px;pointer-events:none;z-index:0}
+.hero-glow img{position:absolute;inset:-15.48% -13.32%;width:126.64%;height:130.96%}
+.hero-inner{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:40px}
+.hero-text{display:flex;flex-direction:column;gap:80px}
+.hero-intro{display:flex;flex-direction:column;gap:61px}
+.greet{display:flex;flex-direction:column;gap:10px}
+.greet .hi{font-weight:700;font-size:24px;color:var(--w-dark-active)}
+.greet .name{font-weight:700;font-size:28px;color:var(--w-dark)}
+.role{font-weight:900;font-size:clamp(40px,4.4vw,62px);line-height:1.2;margin-top:14px;background:linear-gradient(93deg,#c79a00 .34%,#ffc700 42.06%,#e6b000 90.34%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.socials{display:flex;gap:20px;align-items:flex-end;padding-top:33px}
+.social{position:relative;width:40px;height:40px;flex-shrink:0;transition:transform .15s,filter .15s}
+.social:hover{transform:translateY(-2px);filter:brightness(1.3)}
+.social>img{position:absolute;inset:0;width:100%;height:100%}
+.social .ico{position:absolute;left:50%;top:50%;width:24px;height:24px;transform:translate(-50%,-50%);overflow:hidden}
+.social .ico>img{position:absolute;inset:0;width:100%;height:100%}
+.social .ico .grp{position:absolute;inset:8.33%}
+.social .ico .grp img{position:absolute;inset:-5%;width:110%;height:110%}
+.hero-ctas{display:flex;gap:24px}
+.stats{display:flex;gap:30px;align-items:center;background:var(--card);padding:24px;border-radius:8px;align-self:flex-start}
+.stat{display:flex;flex-direction:column;gap:12px;padding:6px 30px 6px 0;border-right:1px solid var(--w-dark)}
+.stat:last-child{border-right:0;padding-right:0}
+.stat b{font-weight:900;font-size:24px;color:var(--orange)}
+.stat span{font-weight:700;font-size:20px;color:var(--w-hover)}
+.hero-photo{position:relative;width:618px;height:781px;flex-shrink:0}
+.hero-photo .circle{position:absolute;left:0;top:163px;width:618px;height:618px}
+.hero-photo .man{position:absolute;left:49px;top:0;width:520px;height:781px;border-radius:244px;overflow:hidden}
+.hero-photo .man img{position:absolute;top:0;left:-.05%;width:100.1%;height:100%;mix-blend-mode:luminosity}
+section{scroll-margin-top:90px}
+.stack{display:flex;flex-direction:column;align-items:center}
+.sec-head{display:flex;flex-direction:column;gap:18px;align-items:center;text-align:center}
+.sec-head h2{font-weight:700;font-size:40px;color:var(--w-light)}
+.sec-head p{font-size:20px;line-height:1.6;color:var(--w-dark-active)}
+.sec-head p.cap::first-letter{text-transform:uppercase}
+main>section{margin-top:150px}
+.about-text{gap:24px}
+.about-text .btn{margin-top:16px}
+.services{gap:80px}
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;width:min(1279px,100% - 48px)}
+.about{gap:40px}
+.about-body{display:flex;flex-direction:column;align-items:flex-end;gap:100px}
+.about-row{display:flex;gap:101px;align-items:center;justify-content:center}
+.about-photo{position:relative;width:566px;height:808px;flex-shrink:0}
+.about-photo .arch{position:absolute;left:22px;top:132px;width:523px;height:676px;background:var(--card);border-radius:261.5px 261.5px 12px 12px}
+.about-photo .man{position:absolute;inset:0;overflow:hidden}
+.about-photo .man img{position:absolute;left:-.05%;top:-5.2%;width:100.1%;height:105.2%;mix-blend-mode:luminosity}
+.about-text{display:flex;flex-direction:column;gap:40px;align-items:flex-start;width:631px}
+.about-text p{font-size:20px;line-height:1.9;text-align:justify;color:var(--w-dark)}
+.btn-dl{padding:12px 30px}
+.dl-icon{position:relative;width:24px;height:24px;overflow:hidden;flex-shrink:0}
+.dl-icon .in{position:absolute;top:14.15%;right:10.95%;bottom:15.12%;left:11.97%}
+.dl-icon .in img{position:absolute;inset:-4.42% -4.05%;width:108.1%;height:108.84%}
+.skills{display:flex;justify-content:space-between;width:1277px;max-width:100%}
+.skill{display:flex;flex-direction:column;align-items:center;gap:24px;width:200px;text-align:center}
+.ring{position:relative;width:130px;height:130px}
+.ring>img.full{position:absolute;inset:0;width:100%;height:100%}
+.skill .tool{font-weight:700;font-size:22px;color:var(--w-hover)}
+.tools-title{align-self:center;font-weight:700;font-size:28px;color:var(--w-light);margin-bottom:-56px}
+.ring .skill-ico{position:absolute;left:50%;top:50%;width:56px;height:56px;transform:translate(-50%,-50%)}
+.ring .skill-ico img{width:100%;height:100%;display:block}
+.ring{transition:transform .25s}.skill:hover .ring{transform:scale(1.06)}
+.skill-meta{display:flex;flex-direction:column;gap:8px;align-items:center}
+.experience{gap:60px}
+.timeline{position:relative;width:min(1000px,100% - 48px);display:flex;flex-direction:column;gap:28px;padding-left:44px}
+.timeline::before{content:"";position:absolute;left:11px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--orange),var(--card-2))}
+.exp{position:relative;background:var(--card);border-radius:16px;padding:28px 32px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 24px;transition:background .2s,transform .2s}
+.exp:hover{background:var(--card-hover);transform:translateX(4px)}
+.exp::before{content:"";position:absolute;left:-41px;top:32px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:3px solid var(--orange)}
+.exp h3{font-weight:700;font-size:24px;line-height:1.4;color:var(--w-light)}
+.exp .org{font-weight:700;font-size:18px;color:var(--orange)}
+.exp .when{grid-column:2;grid-row:1;align-self:start;font-weight:700;font-size:16px;color:var(--w-dark);background:var(--card-2);padding:6px 14px;border-radius:999px;white-space:nowrap}
+.exp p{grid-column:1/-1;margin-top:10px;font-size:18px;line-height:1.7;color:var(--w-dark)}
+.exp .cert{grid-column:1/-1;order:5;margin-top:18px;display:flex;align-items:center;gap:18px;background:var(--card-2);border:1px solid transparent;border-radius:12px;padding:12px;cursor:pointer;text-align:left;transition:border-color .15s,background .15s}
+.exp .cert:hover,.exp .cert:focus-visible{border-color:var(--orange);outline:none}
+.exp .cert img{width:150px;aspect-ratio:1800/1226;object-fit:cover;border-radius:8px;flex-shrink:0}
+.exp .cert span{display:flex;flex-direction:column;gap:6px}
+.exp .cert b{font-size:18px;color:var(--w-light)}
+.exp .cert small{font-size:15px;color:var(--orange);font-weight:700}
+.lightbox{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.85);display:flex;align-items:center;justify-content:center;padding:24px;opacity:0;pointer-events:none;transition:opacity .2s}
+.lightbox.open{opacity:1;pointer-events:auto}
+.lightbox figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:12px;max-width:100%}
+.lightbox img{max-width:min(1200px,100%);max-height:calc(100vh - 120px);border-radius:8px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.lightbox figcaption{color:var(--w-hover);font-size:15px;font-weight:700;text-align:center}
+.lightbox .lb-nav{display:none;position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:0;background:#ffffff1f;color:#fff;font-size:30px;line-height:44px;cursor:pointer}
+.lightbox .lb-nav:hover{background:var(--orange);color:#121212}
+.lightbox .prev{left:16px}.lightbox .next{right:16px}
+.lightbox.multi .lb-nav{display:block}
+.exp .view-eval{margin-left:auto;flex-shrink:0;background:transparent;border:2px solid var(--orange);color:var(--orange);font-weight:700;font-size:15px;padding:8px 16px;border-radius:8px;cursor:pointer;transition:background .15s,color .15s}
+.exp .view-eval:hover,.exp .view-eval:focus-visible{background:var(--orange);color:#121212;outline:none}
+@media (max-width:640px){.exp .rating{flex-wrap:wrap}.exp .view-eval{margin-left:0;width:100%}.lightbox .lb-nav{top:auto;bottom:16px;transform:none}}
+.lightbox .close{position:absolute;top:16px;right:16px;width:44px;height:44px;border-radius:50%;border:0;background:#ffffff1f;color:#fff;font-size:24px;line-height:44px;cursor:pointer}
+.lightbox .close:hover{background:var(--orange);color:#121212}
+@media (max-width:640px){.exp .cert{flex-direction:column;align-items:flex-start}.exp .cert img{width:100%}}
+.exp .duties{grid-column:1/-1;order:4;margin-top:12px;padding-left:20px;display:flex;flex-direction:column;gap:6px;font-size:18px;line-height:1.6;color:var(--w-dark)}
+.exp .duties li::marker{color:var(--orange)}
+.exp .duties li{text-align:justify;text-justify:inter-word}
+.exp .org{line-height:1.4}
+@media (max-width:640px){
+.timeline{width:calc(100% - 28px);padding-left:20px;gap:18px}
+.timeline::before{left:4px}
+.exp{padding:20px 16px;gap:4px}
+.exp::before{left:-21px;top:24px;width:12px;height:12px;border-width:3px}
+.exp h3{font-size:19px;line-height:1.35}
+.exp .org{font-size:15px}
+.exp .when{font-size:13px;padding:5px 12px;margin-top:8px}
+.exp .duties{padding-left:18px;margin-top:14px;gap:8px;font-size:15px;line-height:1.65}
+.exp .duties li{hyphens:auto;-webkit-hyphens:auto}
+.exp p.rating{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 12px;align-items:center;margin-top:18px;font-size:14px}
+.exp .rating b{font-size:19px;padding:6px 12px}
+.exp .rating span{text-align:left}
+.exp p.rating .view-eval{grid-column:1/-1;width:100%;margin:0;padding:11px 16px}
+.exp .cert{margin-top:14px;padding:12px;gap:12px}
+.exp .cert b{font-size:16px}.exp .cert small{font-size:14px}
+}
+@media (max-width:640px){.exp .duties{font-size:16px}}
+[hidden]{display:none!important}
+.exp .rating{grid-column:1/-1;order:4;margin-top:16px;display:flex;align-items:center;gap:14px;font-size:16px;line-height:1.5}
+.exp .rating b{flex-shrink:0;font-weight:900;font-size:22px;color:#121212;background:var(--btn-grad);padding:6px 14px;border-radius:10px}
+.exp .rating span{color:var(--w-hover);font-weight:700}
+.exp-note{font-size:14px;color:var(--w-darker);margin-top:-36px}
+@media (max-width:640px){
+.timeline{padding-left:32px;gap:20px}
+.timeline::before{left:7px}
+.exp{padding:22px;grid-template-columns:1fr}
+.exp::before{left:-31px;top:26px;width:14px;height:14px}
+.exp .when{grid-column:1;grid-row:auto;justify-self:start;margin-top:6px;order:3}
+.exp p{order:4}
+.exp h3{font-size:20px}.exp p{font-size:16px}
+}
+.soon{width:min(860px,100% - 48px);background:var(--card);border:1px solid var(--line);border-radius:24px;padding:56px 48px;display:flex;flex-direction:column;align-items:center;gap:18px;text-align:center}
+.soon-icon{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;background:var(--card);border:2px solid var(--orange)}
+.soon-icon img{height:38px;width:auto}
+.soon h3{font-weight:700;font-size:28px;color:var(--w-light)}
+.soon p{max-width:600px;font-size:18px;line-height:1.7;color:var(--w-dark)}
+.soon-actions{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;margin-top:8px}
+@media (max-width:640px){.soon{padding:36px 20px}.soon h3{font-size:22px}.soon p{font-size:16px}.soon-actions{flex-direction:column;width:100%}.soon-actions .btn{width:100%}}
+.portfolio{gap:70px}
+.contact{gap:50px}
+.contact-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px;width:min(1012px,100% - 48px)}
+.ccard{background:var(--card);border:1px solid transparent;border-radius:20px;padding:32px 24px;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;transition:border-color .2s,transform .2s}
+.ccard:hover{border-color:#ffc70055;transform:translateY(-4px)}
+.cicon{width:60px;height:60px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--orange);margin-bottom:6px}
+.cicon img{width:26px;height:26px}
+.clabel{font-size:15px;font-weight:700;color:var(--w-dark);text-transform:uppercase;letter-spacing:.08em}
+.cvalue{font-size:18px;font-weight:700;color:var(--w-light);overflow-wrap:anywhere}
+.cactions{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap;justify-content:center}
+.cactions .btn{padding:10px 20px;font-size:15px}
+.copy.done{border-color:var(--orange);color:var(--orange)}
+@media (max-width:980px){.contact-cards{grid-template-columns:1fr;max-width:480px}}
+footer{margin-top:150px;background:var(--card);padding:40px 80px 24px;display:flex;flex-direction:column;align-items:center;gap:50px}
+.foot-top{display:flex;flex-direction:column;align-items:center;gap:50px}
+.foot-links{display:flex;gap:60px;font-size:20px;flex-wrap:wrap;justify-content:center}
+.foot-links a:hover{color:var(--w-hover)}
+.foot-mid{display:flex;flex-direction:column;align-items:center;gap:50px}
+.contact-lines{display:flex;gap:40px;flex-wrap:wrap;justify-content:center}
+.contact-line{display:flex;gap:14px;align-items:center;font-weight:700;font-size:20px}
+.contact-line img{width:24px;height:24px}
+.contact-line:hover{color:var(--w-hover)}
+.copyright{border-top:1px solid var(--w-dark-active);padding:16px 120px 0;font-weight:700;font-size:16px;color:var(--w-dark-active);text-align:center}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+@media (max-width:1360px){
+.about-text{width:auto;flex:1}
+.about-row{gap:60px}
+.about-photo{transform:scale(.85);transform-origin:center;margin:-60px -42px}
+}
+@media (max-width:1180px){
+.nav{padding:20px 24px}
+.nav-links{gap:28px;font-size:16px}
+.hero-photo{transform:scale(.75);transform-origin:right center;margin-left:-154px}
+.role{font-size:48px}
+.skills{flex-wrap:wrap;justify-content:center;gap:40px}
+}
+@media (max-width:980px){
+header{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(var(--hdr),.97)}
+.nav-links{position:fixed;top:0;right:0;bottom:0;width:min(320px,86vw);flex-direction:column;align-items:stretch;gap:4px;background:var(--drawer);border-left:1px solid var(--line);box-shadow:-24px 0 48px rgba(0,0,0,.5);padding:20px 18px 24px;overflow-y:auto;transform:translateX(100%);visibility:hidden;transition:transform .3s ease,visibility 0s linear .3s;z-index:30;font-size:16px}
+.nav-links.open{transform:none;visibility:visible;transition:transform .3s ease}
+.drawer-head{display:flex;align-items:center;gap:12px;padding:6px 48px 20px 4px;margin-bottom:10px;border-bottom:1px solid var(--line)}
+.drawer-head img{height:34px;width:auto}
+.drawer-head b{display:block;color:var(--w-light);font-size:16px}
+.drawer-head small{display:block;color:var(--w-dark);font-size:13px;font-weight:700;margin-top:2px}
+.nav-links a.nl{display:flex;align-items:center;gap:14px;padding:13px 14px;border-radius:12px;color:var(--w-hover);transition:background .15s,color .15s}
+.nav-links a.nl::after{left:0;right:auto;top:12px;bottom:12px;width:3px;height:auto;transform:scaleY(0)}
+.nav-links a.nl.active::after{transform:scaleY(1)}
+.nav-links a.nl:hover::after{transform:scaleY(0)}
+.nav-links a.nl.active{background:#ffc70014;color:var(--orange)}
+.nav-links a.nl:hover{background:var(--card)}
+.ni{display:block;width:22px;height:22px;flex-shrink:0;color:inherit}
+.drawer-foot{display:flex;flex-direction:column;gap:16px;margin-top:auto;padding-top:20px;border-top:1px solid var(--line)}
+.nav .drawer-foot .btn{display:flex;width:100%;font-size:17px;padding:13px;color:#121212}
+.drawer-social{display:flex;justify-content:center;gap:12px}
+.drawer-social a{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;transition:transform .15s}
+.drawer-social a:hover{transform:translateY(-2px)}
+.drawer-social a img{width:100%;height:100%}
+.drawer-social a.ring-ico{border:1px solid #575757}
+.drawer-social a.ring-ico img{width:22px;height:22px}
+.drawer-mail{text-align:center;color:var(--w-dark);font-size:13px;font-weight:700}
+.to-top{right:16px;bottom:16px;width:44px;height:44px}
+.nav-scrim{position:fixed;inset:0;background:rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:opacity .3s;z-index:25}
+.nav-scrim.open{opacity:1;pointer-events:auto}
+.menu-toggle{display:block;position:relative;z-index:40}
+.menu-toggle span{transition:transform .25s,opacity .2s}
+.menu-toggle[aria-expanded="true"] span:nth-child(1){transform:translateY(8px) rotate(45deg)}
+.menu-toggle[aria-expanded="true"] span:nth-child(2){opacity:0}
+.menu-toggle[aria-expanded="true"] span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+body.menu-open{overflow:hidden}
+.nav .btn{display:none}
+.hero-inner{flex-direction:column-reverse;align-items:center}
+.hero-text{align-items:center;text-align:center;gap:48px}
+.hero-intro{align-items:center;gap:40px}
+.greet,.socials{align-items:center}
+.socials{justify-content:center}
+.hero-photo{transform:none;margin:0;width:min(618px,100%);height:auto;aspect-ratio:618/781}
+.hero-photo .circle{top:20.87%;width:100%;height:auto;aspect-ratio:1}
+.hero-photo .man{left:7.93%;width:84.14%;height:100%}
+.hero-glow{display:none}
+.stats{align-self:center}
+.services-grid{grid-template-columns:repeat(2,1fr);gap:24px}
+.about-row{flex-direction:column;gap:40px}
+.about-photo{transform:none;margin:0;width:min(566px,100%);height:auto;aspect-ratio:566/808}
+.about-photo .arch{left:3.89%;top:16.34%;width:92.4%;height:83.66%}
+.about-body{align-items:center;gap:72px}
+.about-text{align-items:center;width:min(631px,100%)}
+main>section{margin-top:110px}
+footer{padding:40px 24px 24px}
+.copyright{padding:16px 24px 0}
+}
+@media (max-width:640px){
+.role{font-size:36px;line-height:1.15}
+.greet .hi{font-size:20px}.greet .name{font-size:24px}
+.hero-ctas{flex-direction:column;width:100%}
+.stats{gap:16px;padding:18px}
+.stat{padding-right:16px}
+.stat b{font-size:20px}.stat span{font-size:15px}
+.services-grid{grid-template-columns:1fr}
+.sec-head h2,.pf-head h2{font-size:32px}
+.sec-head p{font-size:17px}
+.foot-links{gap:20px 28px;font-size:17px}
+.contact-line{font-size:16px}
+.skill{width:140px}
+}
+</style>
+</head>
+<body>
+<header>
+<nav class="nav">
+<a href="#home" class="brand" aria-label="Kervie Haja — home"><img src="assets/logo-kh.png" alt="KH logo"></a>
+<div class="nav-links" id="navLinks">
+<div class="drawer-head"><img src="assets/logo-kh.png" alt=""><div><b>Kervie Haja</b><small>Aspiring UI/UX Designer</small></div></div>
+<a href="#home" class="nl active"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21 19.057c-.063 1.1-.843 1.88-1.943 1.943h-5.09l-.436-.118l-.413-.413l-.118-.436V14.04c-.02-.497-.321-.939-.836-1.024c-.649-.106-1.139.406-1.164 1.024v5.993l-.118.436l-.413.413l-.436.118h-5.09l-.401-.046c-.9-.21-1.49-.995-1.542-1.897V9.442c.019-.331.053-.535.205-.839s.296-.454.548-.668l7.099-5.324c.749-.489 1.547-.489 2.296 0l7.099 5.324c.252.214.396.364.548.668c.152.303.186.508.205.839ZM15 19l3.994-.006V9.503L12 4.26L5.006 9.503v9.491L9 19v-5.04l.036-.445c.423-2.608 3.827-3.419 5.387-1.289c.376.513.552 1.103.577 1.734Z"/></svg><span>Home</span></a>
+<a href="#about" class="nl"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.75 13.022c2.566.154 5.641 1.2 7.328 3.241c.893 1.081 1.347 2.552.391 3.761c-.914 1.154-2.707 1.521-4.081 1.719c-1.451.209-2.924.257-4.388.257c-1.675 0-3.373-.054-5.023-.361c-1.215-.225-2.64-.597-3.446-1.615c-1.094-1.384-.345-3.044.741-4.146c2.097-2.129 5.57-3.031 8.478-2.856m-1.38 1.998a10.4 10.4 0 0 0-2.88.588a8.7 8.7 0 0 0-1.823.896c-.584.382-1.193.87-1.519 1.504c-.088.17-.18.394-.131.591c.159.634 1.816.979 2.325 1.073c1.284.239 2.601.301 3.904.322c1.418.023 2.845-.001 4.256-.156c.715-.078 3.092-.383 3.451-1.156c.286-.615-.857-1.624-1.254-1.922c-1.773-1.333-4.142-1.872-6.329-1.74m1.212-12.988a5.03 5.03 0 0 1 2.955 1.431a5.03 5.03 0 0 1 1.333 2.391c.787 3.362-2.024 6.511-5.452 6.114a5.03 5.03 0 0 1-2.955-1.431A5.03 5.03 0 0 1 7.13 8.146c-.787-3.362 2.024-6.511 5.452-6.114m-.933 1.99a3 3 0 0 0-1.524.638c-2.339 1.876-.751 5.663 2.226 5.318a3 3 0 0 0 1.524-.638c2.339-1.876.751-5.663-2.226-5.318"/></svg><span>About me</span></a>
+<a href="#experience" class="nl"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 6c.022-.359.035-.602.15-.948C7.557 3.825 8.69 3.051 9.96 3h4.08c1.27.051 2.403.825 2.81 2.052c.115.346.128.589.15.948h3.057c1.1.063 1.88.843 1.943 1.943v11.114c-.063 1.1-.843 1.88-1.943 1.943H3.943c-.445-.026-.846-.153-1.198-.435c-.47-.377-.711-.915-.745-1.508V7.943c.063-1.1.843-1.88 1.943-1.943Zm-3 6l.006 6.994h15.988L20 12h-7v1l-.034.259c-.226.842-1.396.996-1.832.241c-.23-.398-.134-1.148-.134-1.5Zm.006-3.994L4 10h16l-.006-1.994ZM9.003 6h5.994c-.049-.607-.425-.975-1.037-1h-3.92c-.612.025-.988.393-1.037 1"/></svg><span>Experience</span></a>
+<a href="#portfolio" class="nl"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21 9.031c1.187.249 1.876 1.304 1.587 2.493l-2.431 8.103a2.04 2.04 0 0 1-.703.982c-.341.254-.723.368-1.143.391H3.943c-.445-.026-.846-.153-1.198-.435c-.47-.377-.711-.915-.745-1.508V4.943c.063-1.1.843-1.88 1.943-1.943h5.633a2.04 2.04 0 0 1 1.47.707c.51.569.938 1.208 1.438 1.787l.053.006h6.52c.902.052 1.687.642 1.897 1.542l.046.401ZM6.749 11.005l-2.39 7.99h13.893l2.397-7.99Zm12.245-3.499l-.051-.006h-6.519a2.04 2.04 0 0 1-1.47-.707c-.51-.569-.938-1.208-1.438-1.787h-5.51L4 13.198l.844-2.823A2.03 2.03 0 0 1 6.691 9H19Z"/></svg><span>Project</span></a>
+<a href="#contact" class="nl"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M22 17.04c-.067 1.67-1.29 2.893-2.96 2.96H4.96c-1.67-.067-2.893-1.29-2.96-2.96V6.96a3.1 3.1 0 0 1 .332-1.34C2.849 4.623 3.854 4.045 4.96 4h14.08c1.67.067 2.893 1.29 2.96 2.96ZM4 9.456v7.504c.025.622.418 1.015 1.04 1.04h13.92c.336-.014.641-.132.845-.412c.138-.188.186-.398.195-.628V9.456l-6.28 4.536c-1.102.721-2.338.721-3.44 0Zm.004-2.464l7.374 5.325c.41.269.834.269 1.244 0l7.374-5.325c-.051-.603-.428-.968-1.036-.992H5.04c-.608.024-.985.389-1.036.992"/></svg><span>Contact me</span></a>
+<div class="drawer-foot">
+<a href="#contact" class="btn btn-primary">Hire Me</a>
+<div class="drawer-social">
+<a href="https://www.instagram.com/kerviehaja" target="_blank" rel="noopener" aria-label="Instagram"><img src="assets/cf6bf0b648023fe8.svg" alt=""></a>
+<a href="https://github.com/hubillakim" target="_blank" rel="noopener" aria-label="GitHub" class="ring-ico"><img src="assets/icon-github.svg" alt=""></a>
+<a href="https://www.facebook.com/kervie.haja" target="_blank" rel="noopener" aria-label="Facebook" class="ring-ico"><img src="assets/icon-facebook.svg" alt=""></a>
+<a href="https://www.tiktok.com/@kerviehaja24" target="_blank" rel="noopener" aria-label="TikTok" class="ring-ico"><img src="assets/icon-tiktok.svg" alt=""></a>
+</div>
+<small class="drawer-mail">kervie.haja@sorsu.edu.ph</small>
+</div>
+</div>
+<div class="nav-actions">
+<a href="#contact" class="btn btn-primary btn-sm">Hire Me</a>
+<button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-controls="navLinks" aria-expanded="false"><span></span><span></span><span></span></button>
+</div>
+</nav>
+<div class="nav-scrim" id="navScrim"></div>
+</header>
+<main>
+<!-- HERO -->
+<section id="home" class="hero container" style="margin-top:22px">
+<div class="hero-glow" aria-hidden="true"><img src="assets/b319e433f64c22c2.svg" alt=""></div>
+<div class="hero-inner">
+<div class="hero-text">
+<div class="hero-intro">
+<div>
+<div class="greet">
+<span class="hi">Hi, I'm</span>
+<span class="name">Kervie Haja</span>
+</div>
+<h1 class="role">Aspiring UI/UX Designer</h1>
+<div class="socials">
+<a class="social" href="https://www.instagram.com/kerviehaja" target="_blank" rel="noopener" aria-label="Instagram"><img src="assets/cf6bf0b648023fe8.svg" alt=""></a>
+<a class="social" href="https://github.com/hubillakim" target="_blank" rel="noopener" aria-label="GitHub"><img src="assets/0d9a717e497fcd55.svg" alt=""><span class="ico"><img src="assets/icon-github.svg" alt=""></span></a>
+<a class="social" href="https://www.facebook.com/kervie.haja" target="_blank" rel="noopener" aria-label="Facebook"><img src="assets/0d9a717e497fcd55.svg" alt=""><span class="ico"><img src="assets/icon-facebook.svg" alt=""></span></a>
+<a class="social" href="https://www.tiktok.com/@kerviehaja24" target="_blank" rel="noopener" aria-label="TikTok"><img src="assets/0d9a717e497fcd55.svg" alt=""><span class="ico"><img src="assets/icon-tiktok.svg" alt=""></span></a>
+</div>
+</div>
+<div class="hero-ctas">
+<a href="#contact" class="btn btn-primary">Hire Me</a>
+<a href="cv.html" class="btn btn-outline">View CV</a>
+</div>
+</div>
+<div class="stats">
+<div class="stat"><b>186</b><span>OJT Hours</span></div>
+<div class="stat"><b>97/100</b><span>OJT Rating</span></div>
+<div class="stat"><b>BSCS</b><span>SorSU Student</span></div>
+</div>
+</div>
+<div class="hero-photo">
+<img class="circle" src="assets/f3f92df50fd1e084.svg" alt="">
+<div class="man"><img src="assets/portrait-kervie.webp" alt="Kervie Haja in a black suit"></div>
+</div>
+</div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="stack about">
+<div class="sec-head reveal">
+<h2>About Me</h2>
+<p>Computer Science student and aspiring UI/UX designer</p>
+</div>
+<div class="about-body container">
+<div class="about-row">
+<div class="about-photo reveal">
+<div class="arch"></div>
+<div class="man"><img src="assets/portrait-kervie.webp" alt="Portrait of Kervie Haja"></div>
+</div>
+<div class="about-text reveal">
+<p>I'm Kervie Haja, a Bachelor of Science in Computer Science student at Sorsogon State University and an aspiring UI/UX designer. I believe good design makes technology simpler and more useful for the people who rely on it.</p>
+<p>During my internship at the Sorsogon Provincial Disaster Risk Reduction and Management Office (SPDRRMO), I digitized and organized disaster records, encoded monitoring data and supported the office's ICT needs. The experience taught me to work with care, accuracy and attention to detail, the same values I bring to every design.</p>
+<p>I'm now building my UI/UX skills and working on my first design projects. I'm always eager to learn, collaborate and create digital experiences that make everyday tasks easier for people.</p>
+<a href="cv.html" class="btn btn-primary btn-dl">
+<span class="dl-icon"><span class="in"><img src="assets/65e7b87950221de5.svg" alt=""></span></span>
+View CV
+</a>
+</div>
+</div>
+<h3 class="tools-title reveal">Skills from My Internship</h3>
+<div class="skills reveal">
+<div class="skill">
+<div class="ring">
+<img class="full" src="assets/a7e1cad72673bf4b.svg" alt="">
+<img class="full" src="assets/9bd9542de329fb8a.svg" alt="">
+<span class="skill-ico"><img src="assets/skill-records.svg" alt=""></span>
+</div>
+<div class="skill-meta"><span class="tool">Records Management</span></div>
+</div>
+<div class="skill">
+<div class="ring">
+<img class="full" src="assets/a7e1cad72673bf4b.svg" alt="">
+<img class="full" src="assets/9bd9542de329fb8a.svg" alt="">
+<span class="skill-ico"><img src="assets/skill-encoding.svg" alt=""></span>
+</div>
+<div class="skill-meta"><span class="tool">Data Encoding (Excel)</span></div>
+</div>
+<div class="skill">
+<div class="ring">
+<img class="full" src="assets/a7e1cad72673bf4b.svg" alt="">
+<img class="full" src="assets/9bd9542de329fb8a.svg" alt="">
+<span class="skill-ico"><img src="assets/skill-digitize.svg" alt=""></span>
+</div>
+<div class="skill-meta"><span class="tool">Document Digitization</span></div>
+</div>
+<div class="skill">
+<div class="ring">
+<img class="full" src="assets/a7e1cad72673bf4b.svg" alt="">
+<img class="full" src="assets/9bd9542de329fb8a.svg" alt="">
+<span class="skill-ico"><img src="assets/skill-ict.svg" alt=""></span>
+</div>
+<div class="skill-meta"><span class="tool">ICT Maintenance</span></div>
+</div>
+<div class="skill">
+<div class="ring">
+<img class="full" src="assets/a7e1cad72673bf4b.svg" alt="">
+<img class="full" src="assets/9bd9542de329fb8a.svg" alt="">
+<span class="skill-ico"><img src="assets/skill-firstaid.svg" alt=""></span>
+</div>
+<div class="skill-meta"><span class="tool">First Aid &amp; CPR</span></div>
+</div>
+</div>
+</div>
+</section>
+<!-- EXPERIENCE -->
+<section id="experience" class="stack experience">
+<div class="sec-head reveal">
+<h2>Experience</h2>
+<p>My journey in design and development so far</p>
+</div>
+<div class="timeline">
+<article class="exp reveal">
+<h3>Records Management Intern</h3>
+<span class="when">Jun 29 – Jul 31, 2026</span>
+<span class="org">Sorsogon Provincial Disaster Risk Reduction and Management Office (SPDRRMO)</span>
+<ul class="duties">
+<li>Scanned, digitized and archived disaster records (typhoons, landslides, Bulusan Volcano) from municipal DRRMOs, sorted by category with labeled file boxes</li>
+<li>Encoded Bulusan Volcano earthquake monitoring data into Excel and compiled typhoon data on evacuated families and allocated funds</li>
+<li>Maintained ICT equipment and set up computers, audio and cabling for the SPDRRMO conference and War Room coordination meeting</li>
+<li>Assisted in typhoon and low-pressure area monitoring through PAGASA weather bulletins</li>
+<li>Completed Basic Life Support, CPR and ambulance equipment training</li>
+</ul>
+<p class="rating"><b>97/100</b><span>Supervisor rating (Merit of Rating) · Very Satisfactory in all 12 evaluation criteria</span><button class="view-eval" type="button" data-full="assets/eval-merit-rating.png|assets/eval-monitoring-sheet.png" data-alt="Merit of Rating — 97/100, signed by Cecilia V. Hainto, Supervising Administrative Officer|Monitoring Evaluation Sheet — Very Satisfactory in all 12 criteria">View evaluation</button></p>
+<button class="cert" type="button" data-full="assets/cert-spdrrmo-ojt.webp" data-alt="Certificate of Completion — 186 hours On-the-Job Training at SPDRRMO">
+<img src="assets/cert-spdrrmo-ojt.webp" alt="" loading="lazy">
+<span><b>Certificate of Completion</b><small>186 hrs. On-the-Job Training · View certificate</small></span>
+</button>
+</article>
+</div>
+</section>
+<!-- PROJECTS -->
+<section id="portfolio" class="stack portfolio">
+<div class="sec-head reveal">
+<h2>Projects</h2>
+<p>Selected work is on the way</p>
+</div>
+<div class="soon reveal">
+<div class="soon-icon" aria-hidden="true"><img src="assets/logo-kh.png" alt=""></div>
+<h3>Case studies coming soon</h3>
+<p>I'm preparing my first UI/UX case studies and design projects to share here. In the meantime, you can follow my work on GitHub or reach out if you'd like to collaborate.</p>
+<div class="soon-actions">
+<a class="btn btn-primary btn-sm" href="https://github.com/hubillakim" target="_blank" rel="noopener">Visit my GitHub</a>
+<a class="btn btn-outline btn-sm" href="#contact">Get in touch</a>
+</div>
+</div>
+</section>
+<!-- CONTACT -->
+<section id="contact" class="stack contact">
+<div class="sec-head reveal">
+<h2>Contact me</h2>
+<p>Have a project, internship or job opportunity? Let's talk.</p>
+</div>
+<div class="contact-cards">
+<div class="ccard reveal">
+<span class="cicon"><img src="assets/d12fac33ae5337b8.svg" alt=""></span>
+<span class="clabel">Email</span>
+<span class="cvalue" id="c-email">kervie.haja@sorsu.edu.ph</span>
+<div class="cactions">
+<a class="btn btn-primary btn-sm" href="mailto:kervie.haja@sorsu.edu.ph">Send email</a>
+<button class="btn btn-outline btn-sm copy" type="button" data-copy="kervie.haja@sorsu.edu.ph">Copy</button>
+</div>
+</div>
+<div class="ccard reveal">
+<span class="cicon"><img src="assets/4278a683117f428c.svg" alt=""></span>
+<span class="clabel">Phone</span>
+<span class="cvalue">0926 527 6026</span>
+<div class="cactions">
+<a class="btn btn-primary btn-sm" href="tel:+639265276026">Call</a>
+<button class="btn btn-outline btn-sm copy" type="button" data-copy="09265276026">Copy</button>
+</div>
+</div>
+<div class="ccard reveal">
+<span class="cicon"><img src="assets/icon-facebook.svg" alt=""></span>
+<span class="clabel">Facebook</span>
+<span class="cvalue">facebook.com/kervie.haja</span>
+<div class="cactions">
+<a class="btn btn-primary btn-sm" href="https://www.facebook.com/kervie.haja" target="_blank" rel="noopener">Message me</a>
+<button class="btn btn-outline btn-sm copy" type="button" data-copy="https://www.facebook.com/kervie.haja">Copy</button>
+</div>
+</div>
+</div>
+</section>
+</main>
+<footer>
+<div class="foot-top">
+<a href="#home" class="brand" aria-label="Kervie Haja — home"><img src="assets/logo-kh.png" alt="KH logo"></a>
+<nav class="foot-links">
+<a href="#home">Home</a><a href="#about">About me</a><a href="#experience">Experience</a><a href="#portfolio">Project</a><a href="#contact">Contact me</a>
+</nav>
+</div>
+<div class="foot-mid">
+<div class="socials" style="padding-top:0">
+<a class="social" href="https://www.instagram.com/kerviehaja" target="_blank" rel="noopener" aria-label="Instagram"><img src="assets/cf6bf0b648023fe8.svg" alt=""></a>
+<a class="social" href="https://github.com/hubillakim" target="_blank" rel="noopener" aria-label="GitHub"><img src="assets/0d9a717e497fcd55.svg" alt=""><span class="ico"><img src="assets/icon-github.svg" alt=""></span></a>
+<a class="social" href="https://www.facebook.com/kervie.haja" target="_blank" rel="noopener" aria-label="Facebook"><img src="assets/0d9a717e497fcd55.svg" alt=""><span class="ico"><img src="assets/icon-facebook.svg" alt=""></span></a>
+<a class="social" href="https://www.tiktok.com/@kerviehaja24" target="_blank" rel="noopener" aria-label="TikTok"><img src="assets/0d9a717e497fcd55.svg" alt=""><span class="ico"><img src="assets/icon-tiktok.svg" alt=""></span></a>
+</div>
+<div class="contact-lines">
+<a class="contact-line" href="mailto:kervie.haja@sorsu.edu.ph"><img src="assets/d12fac33ae5337b8.svg" alt="">kervie.haja@sorsu.edu.ph</a>
+<a class="contact-line" href="tel:+639265276026"><img src="assets/4278a683117f428c.svg" alt="">0926 527 6026</a>
+</div>
+</div>
+<p class="copyright">Built by Kervie Haja</p>
+</footer>
+<button class="to-top" id="toTop" type="button" aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="m11 6.757l-3.95 3.95c-.481.423-1.233.381-1.573-.207c-.235-.407-.139-.867.159-1.207l5.657-5.657c.149-.131.254-.207.448-.259c.36-.096.695.021.966.259l5.657 5.657c.298.34.394.8.159 1.207c-.34.588-1.092.63-1.573.207L13 6.757V20c-.036.543-.428 1-1 1s-.964-.457-1-1Z"/></svg></button>
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Document viewer"><button class="close" type="button" aria-label="Close">×</button><button class="lb-nav prev" type="button" aria-label="Previous">‹</button><figure><img alt=""><figcaption></figcaption></figure><button class="lb-nav next" type="button" aria-label="Next">›</button></div>
+<script>
+
+// Mobile menu
+const toggle = document.getElementById('menuToggle'), links = document.getElementById('navLinks');
+const scrim = document.getElementById('navScrim');
+const setMenu = open => {
+links.classList.toggle('open', open);
+scrim.classList.toggle('open', open);
+document.body.classList.toggle('menu-open', open);
+toggle.setAttribute('aria-expanded', open);
+toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+};
+toggle.addEventListener('click', () => setMenu(!links.classList.contains('open')));
+scrim.addEventListener('click', () => setMenu(false));
+addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+addEventListener('resize', () => { if (innerWidth > 980) setMenu(false); });
+links.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
+const hdr = document.querySelector('header'), toTop = document.getElementById('toTop');
+const onScroll = () => { hdr.classList.toggle('scrolled', scrollY > 10); toTop.classList.toggle('show', scrollY > 700); };
+addEventListener('scroll', onScroll, { passive: true }); onScroll();
+toTop.addEventListener('click', () => scrollTo({ top: 0, behavior: 'smooth' }));
+// Active nav link on scroll
+const navAs = [...links.querySelectorAll('a.nl')];
+const secs = navAs.map(a => document.querySelector(a.getAttribute('href')));
+const setActive = () => {
+const y = window.scrollY + 140;
+let idx = 0;
+secs.forEach((s, i) => { if (s.offsetTop <= y) idx = i; });
+if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 4) idx = secs.length - 1;
+navAs.forEach((a, i) => a.classList.toggle('active', i === idx));
+};
+let lockUntil = 0;
+navAs.forEach((a, i) => a.addEventListener('click', () => {
+navAs.forEach((x, j) => x.classList.toggle('active', j === i));
+lockUntil = Date.now() + 1200;
+}));
+window.addEventListener('scroll', () => { if (Date.now() > lockUntil) setActive(); }, { passive: true }); setActive();
+// Reveal on scroll
+const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(en => {
+if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+}), { threshold: .12 }) : null;
+document.querySelectorAll('.reveal').forEach(el => io ? io.observe(el) : el.classList.add('in'));
+// Document lightbox (certificate, evaluation forms)
+const lb = document.getElementById('lightbox'), lbImg = lb.querySelector('img'), lbCap = lb.querySelector('figcaption');
+let docs = [], di = 0;
+const showDoc = i => {
+di = (i + docs.length) % docs.length;
+lbImg.src = docs[di].src; lbImg.alt = docs[di].alt;
+lbCap.textContent = docs.length > 1 ? `${di + 1} / ${docs.length} · ${docs[di].alt}` : docs[di].alt;
+lb.classList.toggle('multi', docs.length > 1);
+};
+const closeLb = () => { lb.classList.remove('open'); document.body.classList.remove('menu-open'); };
+document.querySelectorAll('[data-full]').forEach(btn => btn.addEventListener('click', () => {
+const srcs = btn.dataset.full.split('|'), alts = (btn.dataset.alt || '').split('|');
+docs = srcs.map((src, i) => ({ src, alt: alts[i] || alts[0] || '' }));
+showDoc(0);
+lb.classList.add('open'); document.body.classList.add('menu-open'); lb.querySelector('.close').focus();
+}));
+lb.querySelector('.prev').addEventListener('click', e => { e.stopPropagation(); showDoc(di - 1); });
+lb.querySelector('.next').addEventListener('click', e => { e.stopPropagation(); showDoc(di + 1); });
+lb.addEventListener('click', e => { if (e.target === lb || e.target.classList.contains('close')) closeLb(); });
+addEventListener('keydown', e => {
+if (!lb.classList.contains('open')) return;
+if (e.key === 'Escape') closeLb();
+if (docs.length > 1 && e.key === 'ArrowRight') showDoc(di + 1);
+if (docs.length > 1 && e.key === 'ArrowLeft') showDoc(di - 1);
+});
+// Copy buttons (contact cards)
+document.querySelectorAll('.copy').forEach(btn => btn.addEventListener('click', async () => {
+const label = btn.textContent;
+try { await navigator.clipboard.writeText(btn.dataset.copy); btn.textContent = 'Copied!'; }
+catch { btn.textContent = 'Copy failed'; }
+btn.classList.add('done');
+clearTimeout(btn._t); btn._t = setTimeout(() => { btn.textContent = label; btn.classList.remove('done'); }, 1800);
+}));
+</script>
+</body>
+</html>

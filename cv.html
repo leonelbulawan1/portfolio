@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kervie H. Haja — CV</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1b1b1b;--muted:#5c5c5c;--line:#e6e6e6;--accent:#f2a900;--bg:#121212}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+body{background:var(--bg);font-family:'Lato',system-ui,sans-serif;color:var(--ink);line-height:1.55;padding:24px 16px 48px}
+a{color:inherit}
+.bar{max-width:820px;margin:0 auto 16px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.bar a{color:#ffc700;font-weight:700;text-decoration:none;font-size:16px;padding:10px 0}
+.bar a:hover{text-decoration:underline}
+.bar span{color:#959595;font-size:14px}
+.page{max-width:820px;margin:0 auto;background:#fff;border-radius:10px;padding:56px 60px;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+header{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;padding-bottom:24px;border-bottom:3px solid var(--accent)}
+h1{font-weight:900;font-size:38px;line-height:1.05;letter-spacing:.01em}
+.role{font-weight:700;font-size:17px;color:var(--muted);margin-top:8px}
+.logo{height:56px;width:auto;flex-shrink:0;filter:drop-shadow(0 1px 0 rgba(0,0,0,.08))}
+.contact{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:16px;font-size:15px}
+.contact a{text-decoration:none;border-bottom:1px solid var(--line)}
+.contact a:hover{border-color:var(--accent)}
+section{margin-top:28px}
+h2{font-weight:900;font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:#8a6400;margin-bottom:12px;display:flex;align-items:center;gap:12px}
+h2::after{content:"";flex:1;height:1px;background:var(--line)}
+p{font-size:15.5px;text-align:justify}
+.item+.item{margin-top:18px}
+.head{display:flex;justify-content:space-between;gap:16px;align-items:baseline;flex-wrap:wrap}
+.head h3{font-weight:900;font-size:17px}
+.head .when{font-size:14px;font-weight:700;color:var(--muted);white-space:nowrap}
+.org{font-weight:700;font-size:15px;color:#6b4e00;margin-top:2px}
+ul{margin-top:8px;padding-left:20px;display:flex;flex-direction:column;gap:4px}
+li{font-size:15px;text-align:justify}
+li::marker{color:var(--accent)}
+.note{margin-top:10px;font-size:14.5px;background:#fff7dc;border-left:3px solid var(--accent);padding:8px 12px;border-radius:4px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 28px}
+.grid div{font-size:15px}
+.grid b{display:block;font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:4px}
+@media (max-width:640px){
+body{padding:16px 10px 32px}
+.page{padding:32px 22px;border-radius:8px}
+h1{font-size:28px}
+.logo{height:42px}
+.grid{grid-template-columns:1fr;gap:14px}
+.contact{flex-direction:column;gap:6px}
+}
+@media print{
+body{background:#fff;padding:0}
+.bar{display:none}
+.page{box-shadow:none;border-radius:0;padding:24px 32px;max-width:none}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<nav class="bar"><a href="index.html#about">← Back to portfolio</a><span>Curriculum Vitae</span></nav>
+<main class="page">
+<header>
+<div>
+<h1>Kervie H. Haja</h1>
+<div class="role">Aspiring UI/UX Designer · BS Computer Science Student</div>
+<div class="contact">
+<a href="mailto:kervie.haja@sorsu.edu.ph">kervie.haja@sorsu.edu.ph</a>
+<a href="tel:+639265276026">0926 527 6026</a>
+<a href="https://github.com/hubillakim" target="_blank" rel="noopener">github.com/hubillakim</a>
+</div>
+</div>
+<img class="logo" src="assets/logo-kh.png" alt="KH logo">
+</header>
+<section>
+<h2>Profile</h2>
+<p>Computer Science student at Sorsogon State University with a growing passion for UI/UX design. Brings hands-on experience in records management, data encoding and ICT support from an internship at the Sorsogon Provincial Disaster Risk Reduction and Management Office, where I was rated 97/100 by my supervising officer. Detail-oriented, dependable and eager to learn.</p>
+</section>
+<section>
+<h2>Education</h2>
+<div class="item">
+<div class="head"><h3>Bachelor of Science in Computer Science</h3><span class="when">Currently enrolled</span></div>
+<div class="org">Sorsogon State University</div>
+</div>
+</section>
+<section>
+<h2>Experience</h2>
+<div class="item">
+<div class="head"><h3>Records Management Intern</h3><span class="when">Jun 29 – Jul 31, 2026 · 186 hours</span></div>
+<div class="org">Sorsogon Provincial Disaster Risk Reduction and Management Office (SPDRRMO)</div>
+<ul>
+<li>Scanned, digitized and archived disaster records (typhoons, landslides, Bulusan Volcano) from municipal DRRMOs, sorted by category with labeled file boxes</li>
+<li>Encoded Bulusan Volcano earthquake monitoring data into Excel and compiled typhoon data on evacuated families and allocated funds</li>
+<li>Maintained ICT equipment and set up computers, audio and cabling for the SPDRRMO conference and War Room coordination meeting</li>
+<li>Assisted in typhoon and low-pressure area monitoring through PAGASA weather bulletins</li>
+</ul>
+<div class="note"><b>Supervisor rating: 97/100</b> (Merit of Rating) · Very Satisfactory in all 12 monitoring criteria</div>
+</div>
+</section>
+<section>
+<h2>Trainings</h2>
+<ul>
+<li>Basic Life Support (BLS) and first aid lecture — SPDRRMO, July 2026</li>
+<li>Cardiopulmonary Resuscitation (CPR) training with practical exercises — SPDRRMO, July 2026</li>
+<li>Ambulance equipment and spine board patient transport training — SPDRRMO, July 2026</li>
+</ul>
+</section>
+<section>
+<h2>Skills</h2>
+<div class="grid">
+<div><b>Records &amp; data</b>Records management, document scanning and digitization, data encoding in Microsoft Excel</div>
+<div><b>Technical</b>ICT equipment maintenance, computer and audio setup, cable management</div>
+<div><b>Safety &amp; response</b>Basic Life Support, CPR, ambulance equipment use, weather bulletin monitoring</div>
+<div><b>Personal</b>Attention to detail, accuracy, teamwork, reliability, willingness to learn</div>
+</div>
+</section>
+</main>
+</body>
+</html>
